@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SEO + AEO Static Template (Next.js + Tailwind CSS)
 
-## Getting Started
+Plantilla estática (`output: "export"`) diseñada para lanzar activos web nicho a coste cero en VPS, optimizada para **indexación rápida en Google** y **citación en motores de respuesta IA** (Google AI Overviews, ChatGPT Search, Perplexity).
 
-First, run the development server:
+## Qué incluye este esqueleto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Exportación estática pura (`out/`):** Cero servidor Node en producción, TTFB mínimo en Nginx/Caddy, cero mantenimiento.
+- **AEO nativo en cada página:**
+  - `DirectAnswerBox`: bloque de 50–70 palabras con cifras exactas bajo el `<h1>` + fecha de actualización `<time>`.
+  - `ComparisonTable`: `<table>` semántica con `<caption>`, `<thead>` y `<th scope="col">`.
+  - `InteractiveCalculator`: calculadora interactiva por m²/unidades + municipio para retención y conversión.
+  - `HowToSteps` y `FaqSection` renderizados en HTML estático (sin depender de JS para leer las respuestas).
+  - `JsonLd`: grafo `@graph` automático con `WebSite`, `Article`, `BreadcrumbList`, `Service` + `AggregateOffer`, `FAQPage` y `HowTo`.
+- **Indexación rápida y rastreadores IA:**
+  - `/sitemap.xml` autogenerado desde `src/data/pages.ts`.
+  - `/robots.ts` con permiso explícito para `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot` y `Google-Extended`.
+  - `/llms.txt` autogenerado con el resumen de todas las páginas y sus respuestas directas.
+- **Monetización cero-backend (`LeadCaptureCta`):** Envía a tu webhook (n8n / Formspree / Make) o abre WhatsApp pre-rellenado si `webhookUrl` está vacío.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cómo atacar un nuevo nicho en 48 horas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Duplica esta carpeta (`cp -r seo-aeo-template nuevo-nicho`).
+2. Edita `src/config/niche.config.ts` (dominio, marca, idioma, municipios/zonas, opciones de calculadora y webhook/WhatsApp).
+3. Edita `src/data/pages.ts` con tu página pilar (`homePageData`) y tus primeras 5–10 páginas objetivo (`nichePages`).
+4. Compila:
+   ```bash
+   npm install
+   npm run build
+   ```
+5. Sube la carpeta `out/` a tu VPS (Nginx o Caddy con SSL automático).
+6. **Indexación rápida:**
+   - Verifica el dominio en **Google Search Console** y envía `https://tudominio.es/sitemap.xml`.
+   - Verifica en **Bing Webmaster Tools** (alimenta directamente a **ChatGPT Search**) y envía el mismo sitemap.
