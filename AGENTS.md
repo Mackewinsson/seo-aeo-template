@@ -54,16 +54,4 @@ This repository is a **static-first Next.js (App Router) + Tailwind CSS** templa
    ```bash
    npm run build
    ```
-   - Confirm exit code `0` and verify `out/` contains:
-     - `out/index.html`
-     - `out/<slug>/index.html` for every page in `nichePages`
-     - `out/sitemap.xml`, `out/robots.txt`, and `out/llms.txt`
-
----
-
-## 4. Extending for Product / Affiliate Niches (Optional)
-
-If adapting the template from `lead-gen` to **technical product comparison / affiliate**:
-- Add an `affiliateUrl` field to `ComparisonRow` or a new `ProductCardList` component in `src/components/aeo/`.
-- Extend `JsonLd.tsx` to emit `Product` / `ItemList` schema when product data is provided.
-- Set `monetization.mode = "affiliate"` in `src/config/niche.config.ts` and replace or adapt `LeadCaptureCta.tsx` for outbound affiliate CTAs (`rel="sponsored noopener noreferrer"`).
+   - Confirm exit code `0` and verify `out/` contains `index.html`, `<slug>/index.html`, `sitemap.xml`, `robots.txt`, and `llms.txt`.
