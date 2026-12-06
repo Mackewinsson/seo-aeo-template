@@ -6,9 +6,11 @@ export interface CalculatorOption {
   notes: string;
 }
 
+const siteUrl = process.env.SITE_URL || "https://terrazassinobramalaga.es";
+
 export const nicheConfig = {
   brandName: "TerrazasSinObra Málaga",
-  domain: "https://terrazassinobramalaga.es",
+  domain: siteUrl,
   language: "es",
   locale: "es_ES",
   tagline: "Comparativa técnica y precios reales de impermeabilización sin obras en Málaga",
@@ -17,7 +19,7 @@ export const nicheConfig = {
   author: {
     name: "Equipo Técnico TerrazasSinObra",
     role: "Especialistas en patologías de cubiertas y edificación",
-    url: "https://terrazassinobramalaga.es/",
+    url: `${siteUrl}/`,
   },
   areaServed: [
     "Málaga",
@@ -32,9 +34,9 @@ export const nicheConfig = {
   monetization: {
     mode: "lead-gen" as "lead-gen" | "affiliate",
     /** Pon aquí tu webhook de n8n / Formspree / Make para recibir leads sin backend */
-    webhookUrl: "",
+    webhookUrl: process.env.LEAD_WEBHOOK_URL || "",
     /** Número sin '+' para fallback o botón directo de WhatsApp */
-    whatsappNumber: "34600000000",
+    whatsappNumber: process.env.WHATSAPP_NUMBER || "34600000000",
     ctaTitle: "Solicita presupuesto técnico sin compromiso",
     ctaSubtitle:
       "Conectamos tu caso con 1–2 aplicadores homologados en tu municipio. Respuesta en menos de 24 h.",

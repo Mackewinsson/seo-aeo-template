@@ -18,6 +18,12 @@ export function JsonLd({ page }: JsonLdProps) {
       inLanguage: nicheConfig.language,
     },
     {
+      "@type": "Organization",
+      "@id": `${nicheConfig.domain}/#organization`,
+      name: nicheConfig.brandName,
+      url: `${nicheConfig.domain}/`,
+    },
+    {
       "@type": "Article",
       "@id": `${canonicalUrl}#article`,
       mainEntityOfPage: canonicalUrl,
@@ -35,6 +41,10 @@ export function JsonLd({ page }: JsonLdProps) {
         "@type": "Organization",
         name: nicheConfig.brandName,
         url: `${nicheConfig.domain}/`,
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", '[data-aeo="direct-answer"]'],
       },
     },
     {
